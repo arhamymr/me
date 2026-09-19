@@ -36,7 +36,7 @@ export function ThemeToggle() {
       onClick={() => setIsDark((prev) => !prev)}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       aria-label="Toggle theme between Light and Dark"
-      className="inline-flex items-center text-[11px] sm:text-xs font-mono px-2 sm:px-2.5 py-1 rounded-md border border-border/60 hover:border-border bg-background/80 hover:bg-muted/80 text-muted-foreground transition-colors cursor-pointer select-none shrink-0"
+      className="inline-flex items-center text-[11px] sm:text-xs font-mono px-2 sm:px-2.5 py-1 rounded-md border border-border/60 hover:border-border bg-background/80 hover:bg-muted/80 text-muted-foreground transition-all cursor-pointer select-none shrink-0"
     >
       <span className={`transition-colors duration-200 ${!isDark ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"}`}>
         Light

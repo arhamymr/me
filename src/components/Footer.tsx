@@ -146,11 +146,6 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
         </div>
-
-        {/* Bottom separator & copyright */}
-        <div className="pt-4 border-t border-border/40 text-[11px] text-muted-foreground/70">
-          <span>© {new Date().getFullYear()} {portfolioData.name}</span>
-        </div>
       </div>
     </footer>
   );

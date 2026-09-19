@@ -27,8 +27,8 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
   const mouseX = useMotionValue(-150);
   const mouseY = useMotionValue(-150);
 
-  // Robbie Tilton-style spring follower: fluid, organic lag
-  const springConfig = { damping: 28, stiffness: 350, mass: 0.45 };
+  // Spring follower with motion drag: organic fluid lag and momentum
+  const springConfig = { damping: 25, stiffness: 300, mass: 0.5 };
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
@@ -50,9 +50,16 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
     }
 
     const handleMouseMove = (e: MouseEvent) => {
-      setIsVisible(true);
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
+      if (!isVisible) {
+        mouseX.set(e.clientX);
+        mouseY.set(e.clientY);
+        smoothX.set(e.clientX);
+        smoothY.set(e.clientY);
+        setIsVisible(true);
+      } else {
+        mouseX.set(e.clientX);
+        mouseY.set(e.clientY);
+      }
     };
 
     const handleMouseOver = (e: MouseEvent) => {

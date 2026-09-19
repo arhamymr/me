@@ -50,7 +50,7 @@ export function ProjectsSection() {
                     )}
                   </div>
 
-                  <span className="text-xs font-medium text-muted-foreground group-hover:text-foreground inline-flex items-center gap-1 transition-colors self-start sm:self-auto">
+                  <span className="hidden sm:inline-flex text-xs font-medium text-muted-foreground group-hover:text-foreground items-center gap-1 transition-colors self-start sm:self-auto">
                     <span>{project.link.includes("github.com") ? "View repository" : "Visit site"}</span>
                     <ArrowUpRight size={13} />
                   </span>
