@@ -3,8 +3,10 @@ import { useMotionValue, useSpring, MotionValue } from "motion/react";
 
 interface CursorContextType {
   isHovered: boolean;
+  isInputHovered: boolean;
   isPressing: boolean;
   setCursorHover: (hovering: boolean) => void;
+  setInputHover: (hovering: boolean) => void;
   mouseX: MotionValue<number>;
   mouseY: MotionValue<number>;
   smoothX: MotionValue<number>;
@@ -17,6 +19,7 @@ const CursorContext = createContext<CursorContextType | null>(null);
 
 export function CursorProvider({ children }: { children: React.ReactNode }) {
   const [isHovered, setIsHovered] = useState(false);
+  const [isInputHovered, setIsInputHovered] = useState(false);
   const [isPressing, setIsPressing] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isFinePointer, setIsFinePointer] = useState(false);
@@ -55,19 +58,45 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
-      const interactiveEl = target.closest("a, button, [role='button'], input, textarea, select, .cursor-pointer");
+
+      // Check if hovering an editable input / textarea
+      const inputEl = target.closest("input, textarea, [contenteditable='true']");
+      if (inputEl) {
+        const isNonTextInput =
+          inputEl instanceof HTMLInputElement &&
+          ["button", "submit", "reset", "checkbox", "radio"].includes(inputEl.type);
+
+        if (!isNonTextInput) {
+          setIsInputHovered(true);
+          setIsHovered(false);
+          return;
+        }
+      }
+
+      // Check for other interactive elements (buttons, links, role='button')
+      const interactiveEl = target.closest("a, button, [role='button'], select, .cursor-pointer");
       if (interactiveEl) {
         setIsHovered(true);
+        setIsInputHovered(false);
       }
     };
 
     const handleMouseOut = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
-      const interactiveEl = target.closest("a, button, [role='button'], input, textarea, select, .cursor-pointer");
+
+      const relatedTarget = e.relatedTarget as HTMLElement | null;
+
+      const inputEl = target.closest("input, textarea, [contenteditable='true']");
+      if (inputEl) {
+        if (!relatedTarget || !relatedTarget.closest("input, textarea, [contenteditable='true']")) {
+          setIsInputHovered(false);
+        }
+      }
+
+      const interactiveEl = target.closest("a, button, [role='button'], select, .cursor-pointer");
       if (interactiveEl) {
-        const relatedTarget = e.relatedTarget as HTMLElement | null;
-        if (!relatedTarget || !relatedTarget.closest("a, button, [role='button'], input, textarea, select, .cursor-pointer")) {
+        if (!relatedTarget || !relatedTarget.closest("a, button, [role='button'], select, .cursor-pointer")) {
           setIsHovered(false);
         }
       }
@@ -76,6 +105,7 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
     const handleMouseLeave = () => {
       setIsVisible(false);
       setIsHovered(false);
+      setIsInputHovered(false);
     };
 
     const handleMouseEnter = () => {
@@ -109,8 +139,10 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
     <CursorContext.Provider
       value={{
         isHovered,
+        isInputHovered,
         isPressing,
         setCursorHover: setIsHovered,
+        setInputHover: setIsInputHovered,
         mouseX,
         mouseY,
         smoothX,
