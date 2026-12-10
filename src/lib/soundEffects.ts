@@ -1,12 +1,11 @@
 /**
  * Lightweight Web Audio API micro-interaction sound synthesizer.
- * Generates organic tactile tap & mechanical click sounds without external audio files.
+ * Generates soft, warm bell chimes without external audio files.
  */
 
 const SOUND_STORAGE_KEY = "portfolio_sound";
 
 let audioCtx: AudioContext | null = null;
-let noiseBuffer: AudioBuffer | null = null;
 let lastHoverTime = 0;
 
 function getAudioContext(): AudioContext | null {
@@ -20,20 +19,6 @@ function getAudioContext(): AudioContext | null {
     audioCtx = new AudioContextClass();
   }
   return audioCtx;
-}
-
-function getNoiseBuffer(ctx: AudioContext): AudioBuffer {
-  if (noiseBuffer && noiseBuffer.sampleRate === ctx.sampleRate) {
-    return noiseBuffer;
-  }
-  const length = Math.floor(ctx.sampleRate * 0.05);
-  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < length; i++) {
-    data[i] = Math.random() * 2 - 1;
-  }
-  noiseBuffer = buffer;
-  return buffer;
 }
 
 export function isSoundEnabled(): boolean {
@@ -57,93 +42,65 @@ export function unlockAudio(): void {
   }
 }
 
-/**
- * Plays a short filtered noise transient + subtle resonant body tap.
- */
-function playPercussiveTap(
-  ctx: AudioContext,
-  opts: {
-    noiseFreq: number;
-    noiseQ: number;
-    noiseGain: number;
-    noiseDuration: number;
-    toneStartFreq: number;
-    toneEndFreq: number;
-    toneGain: number;
-    toneDuration: number;
-  }
-): void {
-  const now = ctx.currentTime;
-
-  // Filtered noise transient
-  const noise = ctx.createBufferSource();
-  noise.buffer = getNoiseBuffer(ctx);
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = "bandpass";
-  filter.frequency.setValueAtTime(opts.noiseFreq, now);
-  filter.Q.setValueAtTime(opts.noiseQ, now);
-
-  const nGain = ctx.createGain();
-  nGain.gain.setValueAtTime(0.0001, now);
-  nGain.gain.linearRampToValueAtTime(opts.noiseGain, now + 0.002);
-  nGain.gain.exponentialRampToValueAtTime(0.0001, now + opts.noiseDuration);
-
-  noise.connect(filter);
-  filter.connect(nGain);
-  nGain.connect(ctx.destination);
-
-  noise.start(now);
-  noise.stop(now + opts.noiseDuration + 0.005);
-
-  // Subtle tonal body
-  const osc = ctx.createOscillator();
-  const tGain = ctx.createGain();
-
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(opts.toneStartFreq, now);
-  osc.frequency.exponentialRampToValueAtTime(
-    opts.toneEndFreq,
-    now + opts.toneDuration
-  );
-
-  tGain.gain.setValueAtTime(0.0001, now);
-  tGain.gain.linearRampToValueAtTime(opts.toneGain, now + 0.002);
-  tGain.gain.exponentialRampToValueAtTime(0.0001, now + opts.toneDuration);
-
-  osc.connect(tGain);
-  tGain.connect(ctx.destination);
-
-  osc.start(now);
-  osc.stop(now + opts.toneDuration + 0.005);
+interface BellPartial {
+  freq: number;
+  gain: number;
+  decay: number;
 }
 
 /**
- * Airy, subtle tactile tick when cursor shrinks on hover.
+ * Plays a soft, warm bell chime layered from sine partials with gentle attack.
+ */
+function playSoftBell(
+  ctx: AudioContext,
+  partials: BellPartial[],
+  attack = 0.008
+): void {
+  const now = ctx.currentTime;
+
+  for (const partial of partials) {
+    const osc = ctx.createOscillator();
+    const gainNode = ctx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(partial.freq, now);
+
+    gainNode.gain.setValueAtTime(0.0001, now);
+    gainNode.gain.linearRampToValueAtTime(partial.gain, now + attack);
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, now + partial.decay);
+
+    osc.connect(gainNode);
+    gainNode.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + partial.decay + 0.02);
+  }
+}
+
+/**
+ * Delicate soft bell chime when cursor shrinks on hover.
  */
 export function playCursorShrinkSound(): void {
   if (!isSoundEnabled()) return;
   const nowMs = performance.now();
-  if (nowMs - lastHoverTime < 65) return;
+  if (nowMs - lastHoverTime < 85) return;
   lastHoverTime = nowMs;
 
   const ctx = getAudioContext();
   if (!ctx || ctx.state !== "running") return;
 
-  playPercussiveTap(ctx, {
-    noiseFreq: 2600,
-    noiseQ: 2.2,
-    noiseGain: 0.028,
-    noiseDuration: 0.014,
-    toneStartFreq: 960,
-    toneEndFreq: 740,
-    toneGain: 0.018,
-    toneDuration: 0.02,
-  });
+  playSoftBell(
+    ctx,
+    [
+      { freq: 880, gain: 0.022, decay: 0.22 },
+      { freq: 1760, gain: 0.008, decay: 0.14 },
+    ],
+    0.009
+  );
 }
 
 /**
- * Crisp mechanical switch click when pressing interactive elements.
+ * Warm resonant soft bell note when pressing interactive elements.
  */
 export function playClickSound(): void {
   if (!isSoundEnabled()) return;
@@ -155,14 +112,13 @@ export function playClickSound(): void {
     return;
   }
 
-  playPercussiveTap(ctx, {
-    noiseFreq: 1850,
-    noiseQ: 1.8,
-    noiseGain: 0.05,
-    noiseDuration: 0.016,
-    toneStartFreq: 240,
-    toneEndFreq: 115,
-    toneGain: 0.042,
-    toneDuration: 0.028,
-  });
+  playSoftBell(
+    ctx,
+    [
+      { freq: 659.25, gain: 0.032, decay: 0.3 },
+      { freq: 1318.5, gain: 0.011, decay: 0.18 },
+      { freq: 1977.75, gain: 0.004, decay: 0.11 },
+    ],
+    0.006
+  );
 }
