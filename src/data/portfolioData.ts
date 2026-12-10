@@ -1,10 +1,14 @@
 import { ProfileData } from "@/src/types";
+import hexbufferPreview from "@/assets/hexbuffer.png";
 
 export const portfolioData: ProfileData = {
   name: "Muhammad Arham",
   handle: "arhamymr",
   role: "Software Developer",
   headline: "Software developer building modern web applications, scalable backend services, and robust digital solutions.",
+  location: "Indonesia",
+  updatedAt: "Dec, 2026",
+  timezoneLabel: "UTC+7",
   email: "arhamymr@gmail.com",
   status: "Open for opportunities & collaborations",
   github: "https://github.com/arhamymr",
@@ -76,7 +80,7 @@ export const portfolioData: ProfileData = {
       link: "https://0xbuffer.com/",
       displayUrl: "0xbuffer.com",
       featured: true,
-      previewImage: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=80",
+      previewImage: hexbufferPreview,
     },
     {
       id: "hexbuffer-proxy",

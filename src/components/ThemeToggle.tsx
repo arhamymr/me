@@ -24,7 +24,16 @@ export function ThemeToggle() {
       root.classList.remove("dark");
       localStorage.setItem("portfolio_theme", "light");
     }
+    window.dispatchEvent(new Event("portfolio-theme-sync"));
   }, [isDark]);
+
+  useEffect(() => {
+    const handleSync = () => {
+      setIsDark(document.documentElement.classList.contains("dark"));
+    };
+    window.addEventListener("portfolio-theme-sync", handleSync);
+    return () => window.removeEventListener("portfolio-theme-sync", handleSync);
+  }, []);
 
   return (
     <motion.button

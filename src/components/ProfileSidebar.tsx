@@ -1,0 +1,273 @@
+import React, { useEffect, useState } from "react";
+import { motion } from "motion/react";
+import {
+  GithubLogo,
+  LinkedinLogo,
+  InstagramLogo,
+  EnvelopeSimple,
+  ArrowUp,
+  ArrowUpRight,
+  SpeakerHigh,
+  SpeakerSlash,
+} from "@phosphor-icons/react";
+import { portfolioData } from "@/src/data/portfolioData";
+import { ContributionHeatmap } from "@/src/components/ContributionHeatmap";
+import { ThemeToggle } from "@/src/components/ThemeToggle";
+import { TiltonMagneticButton } from "@/src/components/TiltonMagneticButton";
+import { Button } from "@/src/components/ui/button";
+import { useCursor } from "@/src/context/CursorContext";
+import {
+  isSoundEnabled,
+  setSoundEnabled,
+  unlockAudio,
+} from "@/src/lib/soundEffects";
+
+interface ProfileSidebarProps {
+  onSelectTab?: (tab: "projects" | "experience" | "skills") => void;
+  onNavigateContact: () => void;
+}
+
+function getJakartaTimeString(): string {
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(new Date());
+  } catch {
+    const now = new Date();
+    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    const jakarta = new Date(utc + 7 * 3600000);
+    return jakarta.toTimeString().slice(0, 5);
+  }
+}
+
+export function ProfileSidebar({
+  onSelectTab,
+  onNavigateContact,
+}: ProfileSidebarProps) {
+  const { setCursorHover } = useCursor();
+  const [timeStr, setTimeStr] = useState<string>(getJakartaTimeString);
+  const [soundOn, setSoundOn] = useState<boolean>(isSoundEnabled);
+
+  useEffect(() => {
+    const syncSound = () => setSoundOn(isSoundEnabled());
+    window.addEventListener("portfolio-sound-sync", syncSound);
+    return () => window.removeEventListener("portfolio-sound-sync", syncSound);
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTimeStr(getJakartaTimeString());
+    }, 15000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <aside className="w-full lg:w-[340px] xl:w-[360px] shrink-0 lg:sticky lg:top-8 lg:self-start space-y-6">
+      {/* Header Row: Avatar + Name/Handle + Live Time */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <img
+            src={portfolioData.avatarUrl}
+            alt={portfolioData.name}
+            className="w-10 h-10 rounded-lg object-cover border border-border/60 shrink-0 bg-muted"
+          />
+          <div className="min-w-0">
+            <h1 className="text-base font-semibold tracking-tight text-foreground truncate leading-tight">
+              {portfolioData.name}
+            </h1>
+            <p className="text-xs text-muted-foreground mt-0.5 truncate">
+              {portfolioData.role} <span className="text-foreground/40">•</span>{" "}
+              <span className="font-mono text-foreground/80">
+                @{portfolioData.handle}
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div className="text-right shrink-0">
+          <div className="text-xs font-mono font-medium text-foreground tabular-nums leading-tight">
+            {timeStr}
+          </div>
+          <div className="text-[11px] font-mono text-muted-foreground mt-0.5 tabular-nums">
+            {portfolioData.timezoneLabel}
+          </div>
+        </div>
+      </div>
+
+      {/* Status Badge (from original Hero) */}
+      <div>
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          {portfolioData.status}
+        </span>
+      </div>
+
+      <div className="border-t border-border/50" />
+
+      {/* Original Bio Paragraphs */}
+      <div className="space-y-3.5 text-sm text-muted-foreground leading-relaxed">
+        {portfolioData.about.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
+        ))}
+        <p>
+          Currently at{" "}
+          <button
+            type="button"
+            onClick={() => onSelectTab?.("experience")}
+            onMouseEnter={() => setCursorHover(true)}
+            onMouseLeave={() => setCursorHover(false)}
+            className="text-foreground font-medium hover:text-accent underline decoration-border underline-offset-4 transition-colors cursor-pointer"
+          >
+            {portfolioData.experiences[0]?.company}
+          </button>
+          {" · "}
+          Open to collaborations at{" "}
+          <button
+            type="button"
+            onClick={onNavigateContact}
+            onMouseEnter={() => setCursorHover(true)}
+            onMouseLeave={() => setCursorHover(false)}
+            className="text-foreground font-medium hover:text-accent underline decoration-border underline-offset-4 transition-colors cursor-pointer"
+          >
+            {portfolioData.email}
+          </button>
+          .
+        </p>
+      </div>
+
+      {/* Quick Magnetic Actions + Social Icons */}
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <TiltonMagneticButton maxOffset={5} scaleHover={1.05}>
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="gap-1.5 border-input hover:border-accent hover:text-accent text-foreground hover:bg-accent/10 rounded-xl"
+            >
+              <a
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateContact();
+                }}
+              >
+                <EnvelopeSimple size={15} />
+                Get in touch
+              </a>
+            </Button>
+          </TiltonMagneticButton>
+
+          <TiltonMagneticButton maxOffset={5} scaleHover={1.05}>
+            <Button asChild variant="outline" size="sm" className="gap-1.5 rounded-xl">
+              <a href={portfolioData.github} target="_blank" rel="noreferrer">
+                <GithubLogo size={15} weight="regular" />
+                <span>GitHub</span>
+                <ArrowUpRight size={12} className="text-muted-foreground" />
+              </a>
+            </Button>
+          </TiltonMagneticButton>
+        </div>
+
+        <div className="flex items-center gap-5 pt-0.5">
+          <a
+            href={portfolioData.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+            onMouseEnter={() => setCursorHover(true)}
+            onMouseLeave={() => setCursorHover(false)}
+            className="text-muted-foreground hover:text-accent transition-colors"
+          >
+            <GithubLogo size={20} weight="regular" />
+          </a>
+          <a
+            href={portfolioData.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            onMouseEnter={() => setCursorHover(true)}
+            onMouseLeave={() => setCursorHover(false)}
+            className="text-muted-foreground hover:text-accent transition-colors"
+          >
+            <LinkedinLogo size={20} weight="regular" />
+          </a>
+          <a
+            href={portfolioData.instagram}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+            onMouseEnter={() => setCursorHover(true)}
+            onMouseLeave={() => setCursorHover(false)}
+            className="text-muted-foreground hover:text-accent transition-colors"
+          >
+            <InstagramLogo size={20} weight="regular" />
+          </a>
+          <button
+            type="button"
+            onClick={onNavigateContact}
+            aria-label="Contact"
+            title="Get in touch"
+            onMouseEnter={() => setCursorHover(true)}
+            onMouseLeave={() => setCursorHover(false)}
+            className="text-muted-foreground hover:text-accent transition-colors cursor-pointer"
+          >
+            <EnvelopeSimple size={20} weight="regular" />
+          </button>
+        </div>
+      </div>
+
+      <div className="border-t border-border/50" />
+
+      {/* GitHub Contributions Grid */}
+      <ContributionHeatmap username={portfolioData.handle} />
+
+      <div className="border-t border-border/50" />
+
+      {/* Sidebar Footer with Original ThemeToggle + Sound Toggle */}
+      <div className="flex items-center justify-between text-xs text-muted-foreground pb-2">
+        <span className="font-mono">© 2026</span>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.93 }}
+            transition={{ type: "spring", stiffness: 450, damping: 25 }}
+            onClick={() => {
+              const next = !soundOn;
+              setSoundEnabled(next);
+              if (next) unlockAudio();
+            }}
+            onMouseEnter={() => setCursorHover(true)}
+            onMouseLeave={() => setCursorHover(false)}
+            aria-label={soundOn ? "Mute sound effects" : "Enable sound effects"}
+            title={soundOn ? "Mute sound effects" : "Enable sound effects"}
+            className="inline-flex items-center justify-center hover:text-accent transition-colors cursor-pointer p-1"
+          >
+            {soundOn ? <SpeakerHigh size={14} /> : <SpeakerSlash size={14} />}
+          </motion.button>
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.93 }}
+            whileHover={{ y: -2 }}
+            transition={{ type: "spring", stiffness: 450, damping: 25 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onMouseEnter={() => setCursorHover(true)}
+            onMouseLeave={() => setCursorHover(false)}
+            aria-label="Back to top"
+            title="Back to top"
+            className="inline-flex items-center gap-1 hover:text-accent transition-colors cursor-pointer p-1"
+          >
+            <ArrowUp size={13} />
+          </motion.button>
+        </div>
+      </div>
+    </aside>
+  );
+}

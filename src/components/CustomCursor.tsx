@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import { useCursor } from "@/src/context/CursorContext";
+import { playCursorShrinkSound } from "@/src/lib/soundEffects";
 
 /**
  * Custom circle cursor:
@@ -21,6 +22,15 @@ export function CustomCursor() {
     isFinePointer,
     isVisible,
   } = useCursor();
+
+  const prevHoveredRef = useRef(false);
+
+  useEffect(() => {
+    if (isHovered && !prevHoveredRef.current && !isInputHovered) {
+      playCursorShrinkSound();
+    }
+    prevHoveredRef.current = isHovered;
+  }, [isHovered, isInputHovered]);
 
   if (!isFinePointer || !isVisible) return null;
 
@@ -53,11 +63,11 @@ export function CustomCursor() {
         }}
         transition={{
           scale: isHovered
-            ? { duration: 0.28, ease: [0.25, 1, 0.5, 1] }
-            : { type: "spring", stiffness: 175, damping: 18, mass: 0.6 },
+            ? { duration: 0.36, ease: [0.22, 1, 0.36, 1] }
+            : { type: "spring", stiffness: 220, damping: 20, mass: 0.6 },
           opacity: isHovered
-            ? { duration: 0.28, ease: "easeIn" }
-            : { duration: 0.05, ease: "easeOut" },
+            ? { duration: 0.16, delay: 0.18, ease: "easeIn" }
+            : { duration: 0.12, ease: "easeOut" },
           width: { duration: 0.22, ease: "easeOut" },
           height: { duration: 0.22, ease: "easeOut" },
           borderRadius: { duration: 0.22, ease: "easeOut" },
@@ -65,15 +75,20 @@ export function CustomCursor() {
       >
         {/* 1. Default frosted glass circle styling with crisp border and center core dot */}
         <div
-          className={`absolute inset-0 rounded-full border border-black/20 dark:border-white/35 bg-white/60 dark:bg-zinc-200/20 backdrop-blur-[4px] transition-opacity duration-150 ${
-            isInputHovered ? "opacity-0" : "opacity-100"
-          }`}
+          className={`absolute inset-0 rounded-full border backdrop-blur-[4px] transition-all duration-150 ${
+            isHovered
+              ? "border-black/40 dark:border-white/55 bg-white/75 dark:bg-zinc-200/30"
+              : "border-black/20 dark:border-white/35 bg-white/60 dark:bg-zinc-200/20"
+          } ${isInputHovered ? "opacity-0" : "opacity-100"}`}
         >
           {/* Core dot that condenses as the circle contracts toward center */}
-          <div
-            className={`absolute inset-0 m-auto w-2 h-2 rounded-full bg-foreground transition-opacity duration-100 ${
-              isHovered ? "opacity-100" : "opacity-0"
-            }`}
+          <motion.div
+            animate={{
+              scale: isHovered ? 1.25 : 0.4,
+              opacity: isHovered ? 1 : 0,
+            }}
+            transition={{ duration: 0.14, ease: "easeOut" }}
+            className="absolute inset-0 m-auto w-2.5 h-2.5 rounded-full bg-foreground"
           />
           {/* Subtle inner press gradient */}
           <div

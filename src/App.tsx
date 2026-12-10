@@ -4,47 +4,50 @@
  */
 
 import React, { useState, useEffect } from "react";
-import { HeroSection } from "@/src/components/HeroSection";
-import { ExperienceSection } from "@/src/components/ExperienceSection";
-import { ProjectsSection } from "@/src/components/ProjectsSection";
+import { ProfileSidebar } from "@/src/components/ProfileSidebar";
+import { ShowcaseFeed, ShowcaseTab } from "@/src/components/ShowcaseFeed";
 import { ContactPage } from "@/src/pages/ContactPage";
-import { Footer } from "@/src/components/Footer";
 import { CursorProvider } from "@/src/context/CursorContext";
 import { CustomCursor } from "@/src/components/CustomCursor";
 
-type Page = "about" | "contact";
-type NavDestination = "about" | "experience" | "projects" | "contact";
+type Page = "home" | "contact";
 
 function getPageFromHash(): Page {
   const hash = window.location.hash.toLowerCase();
   if (hash === "#contact" || hash === "#/contact") {
     return "contact";
   }
-  return "about";
+  return "home";
+}
+
+function getTabFromHash(): ShowcaseTab {
+  const hash = window.location.hash.toLowerCase();
+  if (hash === "#projects") return "projects";
+  if (hash === "#experience") return "experience";
+  if (hash === "#skills") return "skills";
+  return "all";
 }
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<Page>(getPageFromHash);
-  const [activeSection, setActiveSection] = useState<string>("about");
+  const [activeTab, setActiveTab] = useState<ShowcaseTab>(getTabFromHash);
+
+  // Sync persisted theme preference on initial mount
+  useEffect(() => {
+    const userPreference = localStorage.getItem("portfolio_theme");
+    if (userPreference === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, []);
 
   useEffect(() => {
     const handleHashChange = () => {
       const page = getPageFromHash();
       setCurrentPage(page);
-
-      const hash = window.location.hash.toLowerCase();
-      if (hash === "#projects") {
-        setTimeout(() => {
-          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-          setActiveSection("projects");
-        }, 100);
-      } else if (hash === "#experience") {
-        setTimeout(() => {
-          document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
-          setActiveSection("experience");
-        }, 100);
-      } else if (page === "about") {
-        setActiveSection("about");
+      if (page === "home") {
+        setActiveTab(getTabFromHash());
       }
     };
 
@@ -52,100 +55,57 @@ export default function App() {
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
-  // Handle active section tracking on scroll
-  useEffect(() => {
-    if (currentPage !== "about") return;
+  const handleSelectTab = (tab: ShowcaseTab) => {
+    setCurrentPage("home");
+    setActiveTab(tab);
+    const hash = tab === "all" ? "#top" : `#${tab}`;
+    window.history.replaceState(null, "", hash);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-    const handleScroll = () => {
-      const experienceEl = document.getElementById("experience");
-      const projectsEl = document.getElementById("projects");
+  const openContact = () => {
+    setCurrentPage("contact");
+    window.history.replaceState(null, "", "#contact");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-      if (experienceEl) {
-        const rect = experienceEl.getBoundingClientRect();
-        if (rect.top <= 180) {
-          setActiveSection("experience");
-          return;
-        }
-      }
-
-      if (projectsEl) {
-        const rect = projectsEl.getBoundingClientRect();
-        if (rect.top <= 180) {
-          setActiveSection("projects");
-          return;
-        }
-      }
-
-      setActiveSection("about");
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [currentPage]);
-
-  const navigateTo = (destination: NavDestination) => {
-    if (destination === "contact") {
-      setCurrentPage("contact");
-      window.history.replaceState(null, "", "#contact");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else if (destination === "experience") {
-      if (currentPage !== "about") {
-        setCurrentPage("about");
-      }
-      window.history.replaceState(null, "", "#experience");
-      setTimeout(() => {
-        const el = document.getElementById("experience");
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-        setActiveSection("experience");
-      }, 50);
-    } else if (destination === "projects") {
-      if (currentPage !== "about") {
-        setCurrentPage("about");
-      }
-      window.history.replaceState(null, "", "#projects");
-      setTimeout(() => {
-        const el = document.getElementById("projects");
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-        setActiveSection("projects");
-      }, 50);
-    } else {
-      // destination === "about"
-      if (currentPage !== "about") {
-        setCurrentPage("about");
-      }
-      window.history.replaceState(null, "", "#about");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      setActiveSection("about");
-    }
+  const closeContact = () => {
+    setCurrentPage("home");
+    window.history.replaceState(null, "", "#top");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <CursorProvider>
       <CustomCursor />
-      <div id="top" className="min-h-screen bg-background text-foreground flex flex-col selection:bg-accent/25 selection:text-accent">
-        <main className="flex-1 w-[640px] max-w-full mx-auto px-4 sm:px-6">
-          {currentPage === "contact" ? (
-            <ContactPage onBack={() => navigateTo("about")} />
-          ) : (
-            <>
-              <HeroSection
-                activeSection={activeSection}
-                onNavigate={navigateTo}
-                onNavigateContact={() => navigateTo("contact")}
-              />
-              <ProjectsSection />
-              <ExperienceSection />
-            </>
-          )}
-        </main>
+      <div
+        id="top"
+        className="min-h-screen bg-background text-foreground selection:bg-accent/25 selection:text-accent transition-colors"
+      >
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-10 py-8 sm:py-10">
+          <div className="flex flex-col lg:flex-row items-start gap-10 lg:gap-14 xl:gap-16">
+            {/* Left Sticky Profile Sidebar */}
+            <ProfileSidebar
+              onSelectTab={handleSelectTab}
+              onNavigateContact={openContact}
+            />
 
-        <Footer onNavigate={navigateTo} />
+            {/* Right Main Content Column */}
+            <main className="flex-1 min-w-0 w-full">
+              {currentPage === "contact" ? (
+                <div className="-mt-10 sm:-mt-16">
+                  <ContactPage onBack={closeContact} />
+                </div>
+              ) : (
+                <ShowcaseFeed
+                  activeTab={activeTab}
+                  onTabChange={handleSelectTab}
+                />
+              )}
+            </main>
+          </div>
+        </div>
       </div>
     </CursorProvider>
   );
 }
-

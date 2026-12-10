@@ -83,7 +83,7 @@ export function HeroSection({
             : "text-muted-foreground hover:text-foreground hover:bg-background/60 dark:hover:bg-zinc-800/60"
         }`}
       >
-        Portofolio
+        Exploration
       </motion.button>
       <motion.button
         type="button"
@@ -181,7 +181,7 @@ export function HeroSection({
 
         {/* Name & Title */}
         <div className="space-y-2">
-          <h1 className="text-3xl sm:text-4xl md:text-3xl tracking-tight text-foreground font-section-title">
+          <h1 className="text-3xl sm:text-4xl md:text-3xl font-semibold tracking-tight text-foreground">
             {portfolioData.name}
           </h1>
           <p className="text-base sm:text-lg font-medium text-muted-foreground">

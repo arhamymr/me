@@ -24,12 +24,12 @@ export function Footer({ onNavigate }: FooterProps) {
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 450, damping: 25 }}
                 onClick={() => onNavigate("about")}
-                className="text-foreground hover:opacity-80 transition-opacity cursor-pointer font-section-title text-sm font-semibold text-left"
+                className="text-foreground hover:opacity-80 transition-opacity cursor-pointer text-sm font-semibold text-left"
               >
                 {portfolioData.name}
               </motion.button>
             ) : (
-              <span className="text-foreground font-section-title text-sm font-semibold">
+              <span className="text-foreground text-sm font-semibold">
                 {portfolioData.name}
               </span>
             )}
@@ -63,7 +63,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     onClick={() => onNavigate ? onNavigate("projects") : (window.location.hash = "#projects")}
                     className="hover:text-accent transition-colors cursor-pointer"
                   >
-                    Portofolio
+                    Exploration
                   </motion.button>
                 </li>
                 <li>

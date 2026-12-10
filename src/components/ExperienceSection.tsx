@@ -12,7 +12,7 @@ export function ExperienceSection() {
     <section id="experience" className="py-12 border-t border-border/50 space-y-6">
       {/* Section Header */}
       <div className="space-y-1">
-        <h2 className="text-xl sm:text-2xl tracking-tight text-foreground font-section-title">
+        <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
           Working Experience
         </h2>
       </div>

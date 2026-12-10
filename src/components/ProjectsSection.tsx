@@ -13,8 +13,8 @@ export function ProjectsSection() {
     <section id="projects" className="py-12 border-t border-border/50 space-y-6">
       {/* Section Header */}
       <div className="space-y-1">
-        <h2 className="text-xl sm:text-2xl tracking-tight text-foreground font-section-title">
-          Portofolio
+        <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+          Exploration
         </h2>
       </div>
 

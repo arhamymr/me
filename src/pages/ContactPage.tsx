@@ -72,7 +72,7 @@ export function ContactPage({ onBack }: ContactPageProps) {
 
       {/* Page Heading */}
       <div className="space-y-2">
-        <h1 className="text-3xl sm:text-4xl tracking-tight text-foreground font-section-title">
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
           Get In Touch
         </h1>
         <p className="text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed">

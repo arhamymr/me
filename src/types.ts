@@ -54,7 +54,9 @@ export interface ProfileData {
   handle: string;
   role: string;
   headline: string;
-  location?: string;
+  location: string;
+  updatedAt: string;
+  timezoneLabel: string;
   email: string;
   status: string;
   github: string;
