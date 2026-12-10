@@ -52,7 +52,7 @@ export function ShowcaseFeed({
             <SkeletonImage
               src={project.previewImage}
               alt={project.title}
-              containerClassName="rounded-xl border border-border/50 bg-muted"
+              containerClassName="rounded-xl border border-dashed border-border/70 bg-muted"
               skeletonAspectClass="aspect-[16/10]"
               imgClassName="w-full h-auto block object-cover object-top"
             />
@@ -129,7 +129,7 @@ export function ShowcaseFeed({
       id="experience"
       className={
         activeTab === "all"
-          ? "pt-8 border-t border-border/50 space-y-5"
+          ? "pt-8 border-t border-dashed border-border/70 space-y-5"
           : "space-y-5"
       }
     >
@@ -208,10 +208,10 @@ export function ShowcaseFeed({
   return (
     <div className="flex-1 min-w-0 space-y-8">
       {/* Top Bar: Original Segmented Pill Nav */}
-      <header className="flex items-center justify-between gap-3 pb-5 border-b border-border/50">
+      <header className="flex items-center justify-between gap-3 pb-5 border-b border-dashed border-border/70">
         <nav
           aria-label="Portfolio categories"
-          className="flex items-center gap-1 bg-muted/60 p-1 rounded-md border border-border/50 text-[11px] sm:text-xs font-medium overflow-x-auto select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          className="flex items-center gap-1 bg-muted/60 p-1 rounded-md border border-dashed border-border/70 text-[11px] sm:text-xs font-medium overflow-x-auto select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;

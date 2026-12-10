@@ -55,7 +55,7 @@ export function ContactPage({ onBack }: ContactPageProps) {
   return (
     <div className="py-10 sm:py-16 space-y-8 animate-in fade-in duration-200">
       {/* Top action bar: Back button & Theme toggle */}
-      <div className="flex items-center justify-between pb-4 border-b border-border/50">
+      <div className="flex items-center justify-between pb-4 border-b border-dashed border-border/70">
         <motion.button
           whileTap={{ scale: 0.95 }}
           whileHover={{ x: -2 }}
@@ -82,7 +82,7 @@ export function ContactPage({ onBack }: ContactPageProps) {
 
       <div className="space-y-6 pt-2">
         {/* Email & Online Card */}
-        <div className="rounded-xl border border-border/60 bg-card/40 p-5 sm:p-6 space-y-5">
+        <div className="rounded-xl border border-dashed border-border/70 bg-card/40 p-5 sm:p-6 space-y-5">
           {/* Email Block */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
@@ -129,7 +129,7 @@ export function ContactPage({ onBack }: ContactPageProps) {
           </div>
 
           {/* Online Block */}
-          <div className="pt-4 border-t border-border/40">
+          <div className="pt-4 border-t border-dashed border-border/60">
             <div className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2.5">
               Online
             </div>
@@ -138,7 +138,7 @@ export function ContactPage({ onBack }: ContactPageProps) {
                 href={portfolioData.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-border/50 bg-background hover:bg-muted/60 transition-colors text-xs font-medium"
+                className="flex items-center justify-between p-2.5 rounded-lg border border-dashed border-border/70 bg-background hover:bg-muted/60 transition-colors text-xs font-medium"
               >
                 <div className="flex items-center gap-2">
                   <LinkedinLogo size={18} weight="fill" className="text-blue-500" />
@@ -151,7 +151,7 @@ export function ContactPage({ onBack }: ContactPageProps) {
                 href={portfolioData.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-border/50 bg-background hover:bg-muted/60 transition-colors text-xs font-medium"
+                className="flex items-center justify-between p-2.5 rounded-lg border border-dashed border-border/70 bg-background hover:bg-muted/60 transition-colors text-xs font-medium"
               >
                 <div className="flex items-center gap-2">
                   <GithubLogo size={18} weight="fill" />
@@ -164,7 +164,7 @@ export function ContactPage({ onBack }: ContactPageProps) {
                 href={portfolioData.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-border/50 bg-background hover:bg-muted/60 transition-colors text-xs font-medium"
+                className="flex items-center justify-between p-2.5 rounded-lg border border-dashed border-border/70 bg-background hover:bg-muted/60 transition-colors text-xs font-medium"
               >
                 <div className="flex items-center gap-2">
                   <InstagramLogo size={18} weight="fill" className="text-pink-500" />
@@ -177,9 +177,9 @@ export function ContactPage({ onBack }: ContactPageProps) {
         </div>
 
         {/* Send a Quick Note Form */}
-        <div className="rounded-xl border border-border/60 bg-card/40 p-5 sm:p-6">
+        <div className="rounded-xl border border-dashed border-border/70 bg-card/40 p-5 sm:p-6">
           <form onSubmit={handleSendMessage} className="space-y-4">
-            <div className="flex items-center gap-2 pb-2 border-b border-border/40">
+            <div className="flex items-center gap-2 pb-2 border-b border-dashed border-border/60">
               <ChatCircleText size={18} className="text-accent" />
               <span className="text-sm font-medium text-foreground">
                 Send a Quick Note
@@ -243,7 +243,7 @@ export function ContactPage({ onBack }: ContactPageProps) {
               id="submit-message-btn"
               type="submit"
               variant="outline"
-              className="w-full gap-2 text-sm border-input hover:border-accent hover:text-accent text-foreground hover:bg-accent/10 shadow-xs"
+              className="w-full gap-2 text-sm border-dashed border-input hover:border-accent hover:text-accent text-foreground hover:bg-accent/10 shadow-xs"
             >
               <PaperPlaneTilt size={16} />
               Draft & Send Message

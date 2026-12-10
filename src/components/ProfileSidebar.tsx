@@ -73,7 +73,7 @@ export function ProfileSidebar({
           <SkeletonImage
             src={portfolioData.avatarUrl}
             alt={portfolioData.name}
-            containerClassName="w-10 h-10 rounded-lg border border-border/60 shrink-0 bg-muted"
+            containerClassName="w-10 h-10 rounded-lg border border-dashed border-border/70 shrink-0 bg-muted"
             skeletonAspectClass="w-10 h-10"
             imgClassName="w-10 h-10 object-cover block"
           />
@@ -102,13 +102,13 @@ export function ProfileSidebar({
 
       {/* Status Badge (from original Hero) */}
       <div>
-        <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
           {portfolioData.status}
         </span>
       </div>
 
-      <div className="border-t border-border/50" />
+      <div className="border-t border-dashed border-border/70" />
 
       {/* Original Bio Paragraphs */}
       <div className="space-y-3.5 text-sm text-muted-foreground leading-relaxed">
@@ -149,7 +149,7 @@ export function ProfileSidebar({
               asChild
               variant="outline"
               size="sm"
-              className="gap-1.5 border-input hover:border-accent hover:text-accent text-foreground hover:bg-accent/10 rounded-xl"
+              className="gap-1.5 border-dashed border-input hover:border-accent hover:text-accent text-foreground hover:bg-accent/10 rounded-xl"
             >
               <a
                 href="#contact"
@@ -165,7 +165,7 @@ export function ProfileSidebar({
           </TiltonMagneticButton>
 
           <TiltonMagneticButton maxOffset={5} scaleHover={1.05}>
-            <Button asChild variant="outline" size="sm" className="gap-1.5 rounded-xl">
+            <Button asChild variant="outline" size="sm" className="gap-1.5 border-dashed rounded-xl">
               <a href={portfolioData.github} target="_blank" rel="noreferrer">
                 <GithubLogo size={15} weight="regular" />
                 <span>GitHub</span>
@@ -226,12 +226,12 @@ export function ProfileSidebar({
         </div>
       </div>
 
-      <div className="border-t border-border/50" />
+      <div className="border-t border-dashed border-border/70" />
 
       {/* GitHub Contributions Grid */}
       <ContributionHeatmap username={portfolioData.handle} />
 
-      <div className="border-t border-border/50" />
+      <div className="border-t border-dashed border-border/70" />
 
       {/* Sidebar Footer with Original ThemeToggle + Sound Toggle */}
       <div className="flex items-center justify-between text-xs text-muted-foreground pb-2">

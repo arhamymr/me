@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useMotionValue, useSpring, MotionValue } from "motion/react";
-import { playClickSound, unlockAudio } from "@/src/lib/soundEffects";
+import { unlockAudio } from "@/src/lib/soundEffects";
 
 interface CursorContextType {
   isHovered: boolean;
@@ -120,13 +120,9 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
       setIsVisible(true);
     };
 
-    const handleMouseDown = (e: MouseEvent) => {
+    const handleMouseDown = () => {
       setIsPressing(true);
       unlockAudio();
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("a, button, [role='button'], select, .cursor-pointer")) {
-        playClickSound();
-      }
     };
     const handleMouseUp = () => setIsPressing(false);
     const handleKeyDown = () => unlockAudio();
