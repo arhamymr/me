@@ -207,8 +207,8 @@ export function ShowcaseFeed({
 
   return (
     <div className="flex-1 min-w-0 space-y-8">
-      {/* Top Bar: Original Segmented Pill Nav */}
-      <header className="flex items-center justify-between gap-3 pb-5 border-b border-dashed border-border/70">
+      {/* Top Bar: Sticky Segmented Pill Nav */}
+      <header className="sticky top-0 z-30 -mt-4 pt-4 pb-4 lg:-mt-8 lg:pt-8 lg:pb-5 bg-background/90 backdrop-blur-md flex items-center justify-between gap-3 border-b border-dashed border-border/70">
         <nav
           aria-label="Portfolio categories"
           className="flex items-center gap-1 bg-muted/60 p-1 rounded-md border border-dashed border-border/70 text-[11px] sm:text-xs font-medium overflow-x-auto select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
