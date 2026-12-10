@@ -1,11 +1,12 @@
 /**
  * Lightweight Web Audio API micro-interaction sound synthesizer.
- * Produces subtle, low-volume tactile UI sounds without external audio assets.
+ * Generates organic tactile tap & mechanical click sounds without external audio files.
  */
 
 const SOUND_STORAGE_KEY = "portfolio_sound";
 
 let audioCtx: AudioContext | null = null;
+let noiseBuffer: AudioBuffer | null = null;
 let lastHoverTime = 0;
 
 function getAudioContext(): AudioContext | null {
@@ -19,6 +20,20 @@ function getAudioContext(): AudioContext | null {
     audioCtx = new AudioContextClass();
   }
   return audioCtx;
+}
+
+function getNoiseBuffer(ctx: AudioContext): AudioBuffer {
+  if (noiseBuffer && noiseBuffer.sampleRate === ctx.sampleRate) {
+    return noiseBuffer;
+  }
+  const length = Math.floor(ctx.sampleRate * 0.05);
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+  noiseBuffer = buffer;
+  return buffer;
 }
 
 export function isSoundEnabled(): boolean {
@@ -43,7 +58,68 @@ export function unlockAudio(): void {
 }
 
 /**
- * Subtle downward micro-blip played right as the cursor shrinks on hover.
+ * Plays a short filtered noise transient + subtle resonant body tap.
+ */
+function playPercussiveTap(
+  ctx: AudioContext,
+  opts: {
+    noiseFreq: number;
+    noiseQ: number;
+    noiseGain: number;
+    noiseDuration: number;
+    toneStartFreq: number;
+    toneEndFreq: number;
+    toneGain: number;
+    toneDuration: number;
+  }
+): void {
+  const now = ctx.currentTime;
+
+  // Filtered noise transient
+  const noise = ctx.createBufferSource();
+  noise.buffer = getNoiseBuffer(ctx);
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(opts.noiseFreq, now);
+  filter.Q.setValueAtTime(opts.noiseQ, now);
+
+  const nGain = ctx.createGain();
+  nGain.gain.setValueAtTime(0.0001, now);
+  nGain.gain.linearRampToValueAtTime(opts.noiseGain, now + 0.002);
+  nGain.gain.exponentialRampToValueAtTime(0.0001, now + opts.noiseDuration);
+
+  noise.connect(filter);
+  filter.connect(nGain);
+  nGain.connect(ctx.destination);
+
+  noise.start(now);
+  noise.stop(now + opts.noiseDuration + 0.005);
+
+  // Subtle tonal body
+  const osc = ctx.createOscillator();
+  const tGain = ctx.createGain();
+
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(opts.toneStartFreq, now);
+  osc.frequency.exponentialRampToValueAtTime(
+    opts.toneEndFreq,
+    now + opts.toneDuration
+  );
+
+  tGain.gain.setValueAtTime(0.0001, now);
+  tGain.gain.linearRampToValueAtTime(opts.toneGain, now + 0.002);
+  tGain.gain.exponentialRampToValueAtTime(0.0001, now + opts.toneDuration);
+
+  osc.connect(tGain);
+  tGain.connect(ctx.destination);
+
+  osc.start(now);
+  osc.stop(now + opts.toneDuration + 0.005);
+}
+
+/**
+ * Airy, subtle tactile tick when cursor shrinks on hover.
  */
 export function playCursorShrinkSound(): void {
   if (!isSoundEnabled()) return;
@@ -54,27 +130,20 @@ export function playCursorShrinkSound(): void {
   const ctx = getAudioContext();
   if (!ctx || ctx.state !== "running") return;
 
-  const now = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(640, now);
-  osc.frequency.exponentialRampToValueAtTime(340, now + 0.048);
-
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.linearRampToValueAtTime(0.032, now + 0.006);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.052);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-
-  osc.start(now);
-  osc.stop(now + 0.06);
+  playPercussiveTap(ctx, {
+    noiseFreq: 2600,
+    noiseQ: 2.2,
+    noiseGain: 0.028,
+    noiseDuration: 0.014,
+    toneStartFreq: 960,
+    toneEndFreq: 740,
+    toneGain: 0.018,
+    toneDuration: 0.02,
+  });
 }
 
 /**
- * Crisp tactile click sound when pressing interactive elements.
+ * Crisp mechanical switch click when pressing interactive elements.
  */
 export function playClickSound(): void {
   if (!isSoundEnabled()) return;
@@ -86,21 +155,14 @@ export function playClickSound(): void {
     return;
   }
 
-  const now = ctx.currentTime;
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-
-  osc.type = "triangle";
-  osc.frequency.setValueAtTime(320, now);
-  osc.frequency.exponentialRampToValueAtTime(140, now + 0.035);
-
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.linearRampToValueAtTime(0.045, now + 0.004);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
-
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-
-  osc.start(now);
-  osc.stop(now + 0.045);
+  playPercussiveTap(ctx, {
+    noiseFreq: 1850,
+    noiseQ: 1.8,
+    noiseGain: 0.05,
+    noiseDuration: 0.016,
+    toneStartFreq: 240,
+    toneEndFreq: 115,
+    toneGain: 0.042,
+    toneDuration: 0.028,
+  });
 }
