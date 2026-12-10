@@ -13,6 +13,7 @@ import {
 import { portfolioData } from "@/src/data/portfolioData";
 import { ContributionHeatmap } from "@/src/components/ContributionHeatmap";
 import { ThemeToggle } from "@/src/components/ThemeToggle";
+import { SkeletonImage } from "@/src/components/SkeletonImage";
 import { TiltonMagneticButton } from "@/src/components/TiltonMagneticButton";
 import { Button } from "@/src/components/ui/button";
 import { useCursor } from "@/src/context/CursorContext";
@@ -69,10 +70,12 @@ export function ProfileSidebar({
       {/* Header Row: Avatar + Name/Handle + Live Time */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <img
+          <SkeletonImage
             src={portfolioData.avatarUrl}
             alt={portfolioData.name}
-            className="w-10 h-10 rounded-lg object-cover border border-border/60 shrink-0 bg-muted"
+            containerClassName="w-10 h-10 rounded-lg border border-border/60 shrink-0 bg-muted"
+            skeletonAspectClass="w-10 h-10"
+            imgClassName="w-10 h-10 object-cover block"
           />
           <div className="min-w-0">
             <h1 className="text-base font-semibold tracking-tight text-foreground truncate leading-tight">

@@ -5,6 +5,7 @@ import { portfolioData } from "@/src/data/portfolioData";
 import { Project } from "@/src/types";
 import { useCursor } from "@/src/context/CursorContext";
 import { TiltonParallaxItem } from "@/src/components/TiltonParallaxItem";
+import { SkeletonImage } from "@/src/components/SkeletonImage";
 
 export type ShowcaseTab =
   | "all"
@@ -48,13 +49,13 @@ export function ShowcaseFeed({
         <div className="space-y-3">
           {/* Show preview image when available */}
           {project.previewImage && (
-            <div className="rounded-xl overflow-hidden border border-border/50 bg-muted">
-              <img
-                src={project.previewImage}
-                alt={project.title}
-                className="w-full h-auto block object-cover object-top"
-              />
-            </div>
+            <SkeletonImage
+              src={project.previewImage}
+              alt={project.title}
+              containerClassName="rounded-xl border border-border/50 bg-muted"
+              skeletonAspectClass="aspect-[16/10]"
+              imgClassName="w-full h-auto block object-cover object-top"
+            />
           )}
 
           <div className="space-y-2">
