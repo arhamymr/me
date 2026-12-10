@@ -16,6 +16,7 @@ import { ThemeToggle } from "@/src/components/ThemeToggle";
 import { SkeletonImage } from "@/src/components/SkeletonImage";
 import { TiltonMagneticButton } from "@/src/components/TiltonMagneticButton";
 import { Button } from "@/src/components/ui/button";
+import { Tooltip } from "@/src/components/ui/tooltip";
 import { useCursor } from "@/src/context/CursorContext";
 import {
   isSoundEnabled,
@@ -51,6 +52,16 @@ export function ProfileSidebar({
   const { setCursorHover } = useCursor();
   const [timeStr, setTimeStr] = useState<string>(getJakartaTimeString);
   const [soundOn, setSoundOn] = useState<boolean>(isSoundEnabled);
+  const [isScrolled, setIsScrolled] = useState<boolean>(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     const syncSound = () => setSoundOn(isSoundEnabled());
@@ -117,26 +128,30 @@ export function ProfileSidebar({
         ))}
         <p>
           Currently at{" "}
-          <button
-            type="button"
-            onClick={() => onSelectTab?.("experience")}
-            onMouseEnter={() => setCursorHover(true)}
-            onMouseLeave={() => setCursorHover(false)}
-            className="text-foreground font-medium hover:text-accent underline decoration-border underline-offset-4 transition-colors cursor-pointer"
-          >
-            {portfolioData.experiences[0]?.company}
-          </button>
+          <Tooltip content="View experience">
+            <button
+              type="button"
+              onClick={() => onSelectTab?.("experience")}
+              onMouseEnter={() => setCursorHover(true)}
+              onMouseLeave={() => setCursorHover(false)}
+              className="text-foreground font-medium hover:text-accent underline decoration-border underline-offset-4 transition-colors cursor-pointer"
+            >
+              {portfolioData.experiences[0]?.company}
+            </button>
+          </Tooltip>
           {" · "}
           Open to collaborations at{" "}
-          <button
-            type="button"
-            onClick={onNavigateContact}
-            onMouseEnter={() => setCursorHover(true)}
-            onMouseLeave={() => setCursorHover(false)}
-            className="text-foreground font-medium hover:text-accent underline decoration-border underline-offset-4 transition-colors cursor-pointer"
-          >
-            {portfolioData.email}
-          </button>
+          <Tooltip content="Open contact page">
+            <button
+              type="button"
+              onClick={onNavigateContact}
+              onMouseEnter={() => setCursorHover(true)}
+              onMouseLeave={() => setCursorHover(false)}
+              className="text-foreground font-medium hover:text-accent underline decoration-border underline-offset-4 transition-colors cursor-pointer"
+            >
+              {portfolioData.email}
+            </button>
+          </Tooltip>
           .
         </p>
       </div>
@@ -144,85 +159,93 @@ export function ProfileSidebar({
       {/* Quick Magnetic Actions + Social Icons */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2.5">
-          <TiltonMagneticButton maxOffset={5} scaleHover={1.05}>
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="gap-1.5 border-dashed border-input hover:border-accent hover:text-accent text-foreground hover:bg-accent/10 rounded-xl"
-            >
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigateContact();
-                }}
+          <Tooltip content="Send a message">
+            <TiltonMagneticButton maxOffset={5} scaleHover={1.05}>
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="gap-1.5 border-dashed border-input hover:border-accent hover:text-accent text-foreground hover:bg-accent/10 rounded-xl"
               >
-                <EnvelopeSimple size={15} />
-                Get in touch
-              </a>
-            </Button>
-          </TiltonMagneticButton>
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateContact();
+                  }}
+                >
+                  <EnvelopeSimple size={15} />
+                  Get in touch
+                </a>
+              </Button>
+            </TiltonMagneticButton>
+          </Tooltip>
 
-          <TiltonMagneticButton maxOffset={5} scaleHover={1.05}>
-            <Button asChild variant="outline" size="sm" className="gap-1.5 border-dashed rounded-xl">
-              <a href={portfolioData.github} target="_blank" rel="noreferrer">
-                <GithubLogo size={15} weight="regular" />
-                <span>GitHub</span>
-                <ArrowUpRight size={12} className="text-muted-foreground" />
-              </a>
-            </Button>
-          </TiltonMagneticButton>
+          <Tooltip content="Open GitHub profile">
+            <TiltonMagneticButton maxOffset={5} scaleHover={1.05}>
+              <Button asChild variant="outline" size="sm" className="gap-1.5 border-dashed rounded-xl">
+                <a href={portfolioData.github} target="_blank" rel="noreferrer">
+                  <GithubLogo size={15} weight="regular" />
+                  <span>GitHub</span>
+                  <ArrowUpRight size={12} className="text-muted-foreground" />
+                </a>
+              </Button>
+            </TiltonMagneticButton>
+          </Tooltip>
         </div>
 
         <div className="flex items-center gap-5 pt-0.5">
-          <a
-            href={portfolioData.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            title="GitHub"
-            onMouseEnter={() => setCursorHover(true)}
-            onMouseLeave={() => setCursorHover(false)}
-            className="text-muted-foreground hover:text-accent transition-colors"
-          >
-            <GithubLogo size={20} weight="regular" />
-          </a>
-          <a
-            href={portfolioData.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-            title="LinkedIn"
-            onMouseEnter={() => setCursorHover(true)}
-            onMouseLeave={() => setCursorHover(false)}
-            className="text-muted-foreground hover:text-accent transition-colors"
-          >
-            <LinkedinLogo size={20} weight="regular" />
-          </a>
-          <a
-            href={portfolioData.instagram}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Instagram"
-            title="Instagram"
-            onMouseEnter={() => setCursorHover(true)}
-            onMouseLeave={() => setCursorHover(false)}
-            className="text-muted-foreground hover:text-accent transition-colors"
-          >
-            <InstagramLogo size={20} weight="regular" />
-          </a>
-          <button
-            type="button"
-            onClick={onNavigateContact}
-            aria-label="Contact"
-            title="Get in touch"
-            onMouseEnter={() => setCursorHover(true)}
-            onMouseLeave={() => setCursorHover(false)}
-            className="text-muted-foreground hover:text-accent transition-colors cursor-pointer"
-          >
-            <EnvelopeSimple size={20} weight="regular" />
-          </button>
+          <Tooltip content="GitHub">
+            <a
+              href={portfolioData.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              onMouseEnter={() => setCursorHover(true)}
+              onMouseLeave={() => setCursorHover(false)}
+              className="text-muted-foreground hover:text-accent transition-colors"
+            >
+              <GithubLogo size={20} weight="regular" />
+            </a>
+          </Tooltip>
+          <Tooltip content="LinkedIn">
+            <a
+              href={portfolioData.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              onMouseEnter={() => setCursorHover(true)}
+              onMouseLeave={() => setCursorHover(false)}
+              className="text-muted-foreground hover:text-accent transition-colors"
+            >
+              <LinkedinLogo size={20} weight="regular" />
+            </a>
+          </Tooltip>
+          <Tooltip content="Instagram">
+            <a
+              href={portfolioData.instagram}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              onMouseEnter={() => setCursorHover(true)}
+              onMouseLeave={() => setCursorHover(false)}
+              className="text-muted-foreground hover:text-accent transition-colors"
+            >
+              <InstagramLogo size={20} weight="regular" />
+            </a>
+          </Tooltip>
+          <Tooltip content="Get in touch">
+            <button
+              type="button"
+              onClick={onNavigateContact}
+              aria-label="Contact"
+              onMouseEnter={() => setCursorHover(true)}
+              onMouseLeave={() => setCursorHover(false)}
+              className="text-muted-foreground hover:text-accent transition-colors cursor-pointer"
+            >
+              <EnvelopeSimple size={20} weight="regular" />
+            </button>
+          </Tooltip>
         </div>
       </div>
 
@@ -235,41 +258,45 @@ export function ProfileSidebar({
 
       {/* Sidebar Footer with Original ThemeToggle + Sound Toggle */}
       <div className="flex items-center justify-between text-xs text-muted-foreground pb-2">
-        <span className="font-mono">© 2026</span>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.93 }}
-            transition={{ type: "spring", stiffness: 450, damping: 25 }}
-            onClick={() => {
-              const next = !soundOn;
-              setSoundEnabled(next);
-              if (next) unlockAudio();
-            }}
-            onMouseEnter={() => setCursorHover(true)}
-            onMouseLeave={() => setCursorHover(false)}
-            aria-label={soundOn ? "Mute sound effects" : "Enable sound effects"}
-            title={soundOn ? "Mute sound effects" : "Enable sound effects"}
-            className="inline-flex items-center justify-center hover:text-accent transition-colors cursor-pointer p-1"
-          >
-            {soundOn ? <SpeakerHigh size={14} /> : <SpeakerSlash size={14} />}
-          </motion.button>
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.93 }}
-            whileHover={{ y: -2 }}
-            transition={{ type: "spring", stiffness: 450, damping: 25 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            onMouseEnter={() => setCursorHover(true)}
-            onMouseLeave={() => setCursorHover(false)}
-            aria-label="Back to top"
-            title="Back to top"
-            className="inline-flex items-center gap-1 hover:text-accent transition-colors cursor-pointer p-1"
-          >
-            <ArrowUp size={13} />
-          </motion.button>
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle tooltipSide="top" tooltipAlign="start" />
+          <Tooltip content={soundOn ? "Mute sound effects" : "Enable sound effects"}>
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.93 }}
+              transition={{ type: "spring", stiffness: 450, damping: 25 }}
+              onClick={() => {
+                const next = !soundOn;
+                setSoundEnabled(next);
+                if (next) unlockAudio();
+              }}
+              onMouseEnter={() => setCursorHover(true)}
+              onMouseLeave={() => setCursorHover(false)}
+              aria-label={soundOn ? "Mute sound effects" : "Enable sound effects"}
+              className="inline-flex items-center justify-center hover:text-accent transition-colors cursor-pointer p-1"
+            >
+              {soundOn ? <SpeakerHigh size={18} /> : <SpeakerSlash size={18} />}
+            </motion.button>
+          </Tooltip>
+          <Tooltip content="Back to top">
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.93 }}
+              whileHover={{ y: -2 }}
+              transition={{ type: "spring", stiffness: 450, damping: 25 }}
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              onMouseEnter={() => setCursorHover(true)}
+              onMouseLeave={() => setCursorHover(false)}
+              aria-label="Back to top"
+              className={`inline-flex items-center gap-1 hover:text-accent transition-colors cursor-pointer p-1 ${
+                isScrolled ? "text-primary font-bold" : "text-muted-foreground"
+              }`}
+            >
+              <ArrowUp size={18} weight={isScrolled ? "bold" : "regular"} />
+            </motion.button>
+          </Tooltip>
         </div>
+        <span className="font-mono">© 2026</span>
       </div>
     </aside>
   );

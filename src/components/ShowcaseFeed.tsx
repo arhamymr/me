@@ -6,6 +6,7 @@ import { Project } from "@/src/types";
 import { useCursor } from "@/src/context/CursorContext";
 import { TiltonParallaxItem } from "@/src/components/TiltonParallaxItem";
 import { SkeletonImage } from "@/src/components/SkeletonImage";
+import { Tooltip } from "@/src/components/ui/tooltip";
 
 export type ShowcaseTab =
   | "all"
@@ -17,10 +18,10 @@ interface ShowcaseFeedProps {
   onTabChange: (tab: ShowcaseTab) => void;
 }
 
-const TABS: { id: ShowcaseTab; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "projects", label: "Exploration" },
-  { id: "experience", label: "Experience" },
+const TABS: { id: ShowcaseTab; label: string; tooltip: string }[] = [
+  { id: "all", label: "All", tooltip: "Show all sections" },
+  { id: "projects", label: "Exploration", tooltip: "View projects & exploration" },
+  { id: "experience", label: "Experience", tooltip: "View working experience" },
 ];
 
 export function ShowcaseFeed({
@@ -211,28 +212,31 @@ export function ShowcaseFeed({
       <header className="sticky top-0 z-30 -mt-4 pt-4 pb-4 lg:-mt-8 lg:pt-8 lg:pb-5 bg-background transition-colors flex items-center justify-between gap-3 border-b border-dashed border-border/70">
         <nav
           aria-label="Portfolio categories"
-          className="flex items-center gap-1 bg-muted/60 p-1 rounded-md border border-dashed border-border/70 text-[11px] sm:text-xs font-medium overflow-x-auto select-none [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          className="flex flex-wrap items-center gap-1 bg-muted/60 p-1 rounded-md border border-dashed border-border/70 text-[11px] sm:text-xs font-medium select-none"
         >
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
-              <motion.button
-                key={tab.id}
-                type="button"
-                whileTap={{ scale: 0.95 }}
-                whileHover={{ scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 450, damping: 25 }}
-                onClick={() => onTabChange(tab.id)}
-                onMouseEnter={() => setCursorHover(true)}
-                onMouseLeave={() => setCursorHover(false)}
-                className={`rounded-sm px-2.5 sm:px-3 py-1.5 transition-colors cursor-pointer whitespace-nowrap ${
-                  isActive
-                    ? "bg-background text-accent font-semibold shadow-xs dark:bg-zinc-800"
-                    : "text-muted-foreground hover:text-foreground hover:bg-background/60 dark:hover:bg-zinc-800/60"
-                }`}
-              >
-                {tab.label}
-              </motion.button>
+              <React.Fragment key={tab.id}>
+                <Tooltip content={tab.tooltip} side="bottom">
+                  <motion.button
+                    type="button"
+                    whileTap={{ scale: 0.95 }}
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ type: "spring", stiffness: 450, damping: 25 }}
+                    onClick={() => onTabChange(tab.id)}
+                    onMouseEnter={() => setCursorHover(true)}
+                    onMouseLeave={() => setCursorHover(false)}
+                    className={`rounded-sm px-2.5 sm:px-3 py-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                      isActive
+                        ? "bg-background text-accent font-semibold shadow-xs dark:bg-zinc-800"
+                        : "text-muted-foreground hover:text-foreground hover:bg-background/60 dark:hover:bg-zinc-800/60"
+                    }`}
+                  >
+                    {tab.label}
+                  </motion.button>
+                </Tooltip>
+              </React.Fragment>
             );
           })}
         </nav>

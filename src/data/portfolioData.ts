@@ -97,26 +97,6 @@ export const portfolioData: ProfileData = {
       featured: true,
       previewImage: pingPreview,
     },
-    {
-      id: "hexbuffer-proxy",
-      title: "Hexbuffer Proxy",
-      slug: "hexbuffer-proxy",
-      tagline: "HTTPS MITM proxy written in Rust with dynamic TLS certificate forging.",
-      description:
-        "An HTTPS MITM (Man-in-the-Middle) proxy written in Rust. It intercepts encrypted HTTPS traffic by dynamically generating TLS certificates for target domains, allowing inspection and modification of request/response data.",
-      tags: ["Crates.io", "Docs.rs", "Rust", "License"],
-      badges: [
-        { label: "Crates.io", url: "https://crates.io/crates/hexbuffer-proxy" },
-        { label: "Docs.rs", url: "https://docs.rs/hexbuffer-proxy" },
-        { label: "Rust" },
-        { label: "License", url: "https://github.com/dev-celestia/hexbuffer-proxy#readme" },
-      ],
-      category: "systems",
-      link: "https://github.com/dev-celestia/hexbuffer-proxy",
-      displayUrl: "github.com/dev-celestia",
-      github: "https://github.com/dev-celestia/hexbuffer-proxy",
-      featured: true,
-    },
   ],
   posts: [
     {

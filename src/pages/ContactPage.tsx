@@ -16,6 +16,7 @@ import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 import { Textarea } from "@/src/components/ui/textarea";
 import { ThemeToggle } from "@/src/components/ThemeToggle";
+import { Tooltip } from "@/src/components/ui/tooltip";
 import { portfolioData } from "@/src/data/portfolioData";
 
 interface ContactPageProps {
@@ -56,18 +57,20 @@ export function ContactPage({ onBack }: ContactPageProps) {
     <div className="py-10 sm:py-16 space-y-8 animate-in fade-in duration-200">
       {/* Top action bar: Back button & Theme toggle */}
       <div className="flex items-center justify-between pb-4 border-b border-dashed border-border/70">
-        <motion.button
-          whileTap={{ scale: 0.95 }}
-          whileHover={{ x: -2 }}
-          transition={{ type: "spring", stiffness: 450, damping: 25 }}
-          onClick={onBack ? onBack : () => (window.location.hash = "#about")}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-1"
-        >
-          <ArrowLeft size={14} />
-          <span>Back to profile</span>
-        </motion.button>
+        <Tooltip content="Return to main view" side="bottom" align="start">
+          <motion.button
+            whileTap={{ scale: 0.95 }}
+            whileHover={{ x: -2 }}
+            transition={{ type: "spring", stiffness: 450, damping: 25 }}
+            onClick={onBack ? onBack : () => (window.location.hash = "#about")}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-1"
+          >
+            <ArrowLeft size={14} />
+            <span>Back to profile</span>
+          </motion.button>
+        </Tooltip>
 
-        <ThemeToggle />
+        <ThemeToggle tooltipSide="bottom" tooltipAlign="end" />
       </div>
 
       {/* Page Heading */}
@@ -99,32 +102,36 @@ export function ContactPage({ onBack }: ContactPageProps) {
             </div>
 
             <div className="flex items-center gap-2">
-              <Button
-                id="copy-email-btn"
-                variant="outline"
-                size="sm"
-                onClick={handleCopyEmail}
-                className="gap-2 text-xs"
-              >
-                {copied ? (
-                  <>
-                    <Check size={16} className="text-emerald-500" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy size={16} weight="regular" />
-                    <span>Copy Email</span>
-                  </>
-                )}
-              </Button>
+              <Tooltip content={copied ? "Copied to clipboard" : "Copy email address"}>
+                <Button
+                  id="copy-email-btn"
+                  variant="outline"
+                  size="sm"
+                  onClick={handleCopyEmail}
+                  className="gap-2 text-xs"
+                >
+                  {copied ? (
+                    <>
+                      <Check size={16} className="text-emerald-500" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={16} weight="regular" />
+                      <span>Copy Email</span>
+                    </>
+                  )}
+                </Button>
+              </Tooltip>
 
-              <Button asChild size="sm" className="gap-2 text-xs">
-                <a href={`mailto:${portfolioData.email}`}>
-                  <EnvelopeSimple size={16} />
-                  <span>Send Email</span>
-                </a>
-              </Button>
+              <Tooltip content="Open default mail app">
+                <Button asChild size="sm" className="gap-2 text-xs">
+                  <a href={`mailto:${portfolioData.email}`}>
+                    <EnvelopeSimple size={16} />
+                    <span>Send Email</span>
+                  </a>
+                </Button>
+              </Tooltip>
             </div>
           </div>
 
@@ -134,44 +141,50 @@ export function ContactPage({ onBack }: ContactPageProps) {
               Online
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <a
-                href={portfolioData.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-dashed border-border/70 bg-background hover:bg-muted/60 transition-colors text-xs font-medium"
-              >
-                <div className="flex items-center gap-2">
-                  <LinkedinLogo size={18} weight="fill" className="text-blue-500" />
-                  <span>LinkedIn</span>
-                </div>
-                <ArrowSquareOut size={14} weight="regular" className="text-muted-foreground" />
-              </a>
+              <Tooltip content="Open LinkedIn profile" className="w-full">
+                <a
+                  href={portfolioData.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full flex items-center justify-between p-2.5 rounded-lg border border-dashed border-border/70 bg-background hover:bg-muted/60 transition-colors text-xs font-medium"
+                >
+                  <div className="flex items-center gap-2">
+                    <LinkedinLogo size={18} weight="fill" className="text-blue-500" />
+                    <span>LinkedIn</span>
+                  </div>
+                  <ArrowSquareOut size={14} weight="regular" className="text-muted-foreground" />
+                </a>
+              </Tooltip>
 
-              <a
-                href={portfolioData.github}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-dashed border-border/70 bg-background hover:bg-muted/60 transition-colors text-xs font-medium"
-              >
-                <div className="flex items-center gap-2">
-                  <GithubLogo size={18} weight="fill" />
-                  <span>GitHub</span>
-                </div>
-                <ArrowSquareOut size={14} weight="regular" className="text-muted-foreground" />
-              </a>
+              <Tooltip content="Open GitHub profile" className="w-full">
+                <a
+                  href={portfolioData.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full flex items-center justify-between p-2.5 rounded-lg border border-dashed border-border/70 bg-background hover:bg-muted/60 transition-colors text-xs font-medium"
+                >
+                  <div className="flex items-center gap-2">
+                    <GithubLogo size={18} weight="fill" />
+                    <span>GitHub</span>
+                  </div>
+                  <ArrowSquareOut size={14} weight="regular" className="text-muted-foreground" />
+                </a>
+              </Tooltip>
 
-              <a
-                href={portfolioData.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-dashed border-border/70 bg-background hover:bg-muted/60 transition-colors text-xs font-medium"
-              >
-                <div className="flex items-center gap-2">
-                  <InstagramLogo size={18} weight="fill" className="text-pink-500" />
-                  <span>Instagram</span>
-                </div>
-                <ArrowSquareOut size={14} weight="regular" className="text-muted-foreground" />
-              </a>
+              <Tooltip content="Open Instagram profile" className="w-full">
+                <a
+                  href={portfolioData.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full flex items-center justify-between p-2.5 rounded-lg border border-dashed border-border/70 bg-background hover:bg-muted/60 transition-colors text-xs font-medium"
+                >
+                  <div className="flex items-center gap-2">
+                    <InstagramLogo size={18} weight="fill" className="text-pink-500" />
+                    <span>Instagram</span>
+                  </div>
+                  <ArrowSquareOut size={14} weight="regular" className="text-muted-foreground" />
+                </a>
+              </Tooltip>
             </div>
           </div>
         </div>
@@ -239,15 +252,17 @@ export function ContactPage({ onBack }: ContactPageProps) {
               />
             </div>
 
-            <Button
-              id="submit-message-btn"
-              type="submit"
-              variant="outline"
-              className="w-full gap-2 text-sm border-dashed border-input hover:border-accent hover:text-accent text-foreground hover:bg-accent/10 shadow-xs"
-            >
-              <PaperPlaneTilt size={16} />
-              Draft & Send Message
-            </Button>
+            <Tooltip content="Draft email with message" className="w-full">
+              <Button
+                id="submit-message-btn"
+                type="submit"
+                variant="outline"
+                className="w-full gap-2 text-sm border-dashed border-input hover:border-accent hover:text-accent text-foreground hover:bg-accent/10 shadow-xs"
+              >
+                <PaperPlaneTilt size={16} />
+                Draft & Send Message
+              </Button>
+            </Tooltip>
 
             {sentSuccess && (
               <p className="text-xs text-emerald-600 dark:text-emerald-400 text-center pt-1 font-medium">
