@@ -83,13 +83,7 @@ export default function App() {
       >
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-10 py-8 sm:py-10">
           <div className="flex flex-col lg:flex-row items-start gap-10 lg:gap-14 xl:gap-16">
-            {/* Left Sticky Profile Sidebar */}
-            <ProfileSidebar
-              onSelectTab={handleSelectTab}
-              onNavigateContact={openContact}
-            />
-
-            {/* Right Main Content Column */}
+            {/* First Column: Main Showcase / Content */}
             <main className="flex-1 min-w-0 w-full">
               {currentPage === "contact" ? (
                 <div className="-mt-10 sm:-mt-16">
@@ -102,6 +96,12 @@ export default function App() {
                 />
               )}
             </main>
+
+            {/* Second Column: Sticky Profile Sidebar */}
+            <ProfileSidebar
+              onSelectTab={handleSelectTab}
+              onNavigateContact={openContact}
+            />
           </div>
         </div>
       </div>

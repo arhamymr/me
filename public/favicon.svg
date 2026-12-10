@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#18181b" />
+  <rect
+    x="2.25"
+    y="2.25"
+    width="27.5"
+    height="27.5"
+    rx="6"
+    stroke="#3f3f46"
+    stroke-width="1"
+    stroke-dasharray="2.5 2"
+  />
+  <!-- Minimalist 'A' monogram + red accent status dot -->
+  <path
+    d="M10.5 22L15.2 10H16.8L21.5 22M12.3 18.2H19.7"
+    stroke="#fafafa"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="24" cy="9" r="2.2" fill="#dc2626" />
+</svg>
