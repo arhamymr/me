@@ -156,9 +156,9 @@ export function ProfileSidebar({
         </p>
       </div>
 
-      {/* Quick Magnetic Actions + Social Icons */}
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-center gap-2.5">
+      {/* Quick Magnetic Actions + Social Icons (single row) */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2">
           <Tooltip content="Send a message">
             <TiltonMagneticButton maxOffset={5} scaleHover={1.05}>
               <Button
@@ -194,57 +194,45 @@ export function ProfileSidebar({
           </Tooltip>
         </div>
 
-        <div className="flex items-center gap-5 pt-0.5">
-          <Tooltip content="GitHub">
-            <a
-              href={portfolioData.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              onMouseEnter={() => setCursorHover(true)}
-              onMouseLeave={() => setCursorHover(false)}
-              className="text-muted-foreground hover:text-accent transition-colors"
-            >
-              <GithubLogo size={20} weight="regular" />
-            </a>
-          </Tooltip>
+        <div className="flex items-center gap-2">
           <Tooltip content="LinkedIn">
-            <a
-              href={portfolioData.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              onMouseEnter={() => setCursorHover(true)}
-              onMouseLeave={() => setCursorHover(false)}
-              className="text-muted-foreground hover:text-accent transition-colors"
-            >
-              <LinkedinLogo size={20} weight="regular" />
-            </a>
+            <TiltonMagneticButton maxOffset={5} scaleHover={1.05}>
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="h-8 w-9 p-0 border-dashed border-input hover:border-accent hover:text-accent text-muted-foreground hover:bg-accent/10 rounded-xl"
+              >
+                <a
+                  href={portfolioData.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <LinkedinLogo size={19} weight="regular" />
+                </a>
+              </Button>
+            </TiltonMagneticButton>
           </Tooltip>
+
           <Tooltip content="Instagram">
-            <a
-              href={portfolioData.instagram}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-              onMouseEnter={() => setCursorHover(true)}
-              onMouseLeave={() => setCursorHover(false)}
-              className="text-muted-foreground hover:text-accent transition-colors"
-            >
-              <InstagramLogo size={20} weight="regular" />
-            </a>
-          </Tooltip>
-          <Tooltip content="Get in touch">
-            <button
-              type="button"
-              onClick={onNavigateContact}
-              aria-label="Contact"
-              onMouseEnter={() => setCursorHover(true)}
-              onMouseLeave={() => setCursorHover(false)}
-              className="text-muted-foreground hover:text-accent transition-colors cursor-pointer"
-            >
-              <EnvelopeSimple size={20} weight="regular" />
-            </button>
+            <TiltonMagneticButton maxOffset={5} scaleHover={1.05}>
+              <Button
+                asChild
+                variant="outline"
+                size="sm"
+                className="h-8 w-9 p-0 border-dashed border-input hover:border-accent hover:text-accent text-muted-foreground hover:bg-accent/10 rounded-xl"
+              >
+                <a
+                  href={portfolioData.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                >
+                  <InstagramLogo size={19} weight="regular" />
+                </a>
+              </Button>
+            </TiltonMagneticButton>
           </Tooltip>
         </div>
       </div>
