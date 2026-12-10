@@ -9,8 +9,7 @@ import { TiltonParallaxItem } from "@/src/components/TiltonParallaxItem";
 export type ShowcaseTab =
   | "all"
   | "projects"
-  | "experience"
-  | "skills";
+  | "experience";
 
 interface ShowcaseFeedProps {
   activeTab: ShowcaseTab;
@@ -21,7 +20,6 @@ const TABS: { id: ShowcaseTab; label: string }[] = [
   { id: "all", label: "All" },
   { id: "projects", label: "Exploration" },
   { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
 ];
 
 export function ShowcaseFeed({
@@ -261,47 +259,6 @@ export function ShowcaseFeed({
       )}
 
       {activeTab === "experience" && renderExperienceSection()}
-
-      {activeTab === "skills" && (
-        <section className="space-y-5">
-          <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
-              Skills &amp; Stack
-            </h2>
-          </div>
-
-          <div className="space-y-4">
-            {portfolioData.skillGroups.map((group, idx) => (
-              <motion.div
-                key={group.category}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: idx * 0.05 }}
-                className="rounded-xl border border-border/50 bg-card/40 p-5 space-y-3.5"
-              >
-                <h3 className="text-base font-medium text-foreground tracking-tight">
-                  {group.category}
-                </h3>
-                <div className="flex flex-wrap gap-1.5 text-xs font-mono text-muted-foreground">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill.name}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-muted/70 dark:bg-zinc-800/80 px-2.5 py-1 text-[11px]"
-                    >
-                      <span className="text-foreground/90">{skill.name}</span>
-                      {skill.level && (
-                        <span className="text-muted-foreground/70">
-                          · {skill.level}
-                        </span>
-                      )}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }

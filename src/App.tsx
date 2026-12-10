@@ -24,7 +24,6 @@ function getTabFromHash(): ShowcaseTab {
   const hash = window.location.hash.toLowerCase();
   if (hash === "#projects") return "projects";
   if (hash === "#experience") return "experience";
-  if (hash === "#skills") return "skills";
   return "all";
 }
 

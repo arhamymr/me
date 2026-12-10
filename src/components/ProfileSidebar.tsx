@@ -23,7 +23,7 @@ import {
 } from "@/src/lib/soundEffects";
 
 interface ProfileSidebarProps {
-  onSelectTab?: (tab: "projects" | "experience" | "skills") => void;
+  onSelectTab?: (tab: "projects" | "experience") => void;
   onNavigateContact: () => void;
 }
 
