@@ -43,12 +43,12 @@ export function ShowcaseFeed({
       <TiltonParallaxItem
         id={`project-item-${project.id}`}
         href={project.link}
-        scaleHover={project.id === "hexbuffer" ? 1.02 : 1.04}
+        scaleHover={project.previewImage ? 1.02 : 1.04}
       >
         <div className="space-y-3">
-          {/* Show image for Hexbuffer */}
-          {project.id === "hexbuffer" && project.previewImage && (
-            <div className="rounded-xl overflow-hidden border border-border/50 bg-zinc-950">
+          {/* Show preview image when available */}
+          {project.previewImage && (
+            <div className="rounded-xl overflow-hidden border border-border/50 bg-muted">
               <img
                 src={project.previewImage}
                 alt={project.title}

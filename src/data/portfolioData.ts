@@ -1,5 +1,6 @@
 import { ProfileData } from "@/src/types";
 import hexbufferPreview from "@/assets/hexbuffer.png";
+import pingPreview from "@/assets/ping.png";
 
 export const portfolioData: ProfileData = {
   name: "Muhammad Arham",
@@ -83,6 +84,20 @@ export const portfolioData: ProfileData = {
       previewImage: hexbufferPreview,
     },
     {
+      id: "ping",
+      title: "Ping",
+      slug: "ping",
+      tagline: "Think twice. Strike once.",
+      description:
+        "Permanent ink on cotton paper, with the steel, rhythm, and restraint of a real typewriter. Features a moving 42-block rack, Tipp-Ex patching, and tactile mechanical audio.",
+      tags: ["Typewriter", "Interactive Web", "3D / Motion", "Sound Design"],
+      category: "frontend",
+      link: "https://pinggg.ai.studio/",
+      displayUrl: "pinggg.ai.studio",
+      featured: true,
+      previewImage: pingPreview,
+    },
+    {
       id: "hexbuffer-proxy",
       title: "Hexbuffer Proxy",
       slug: "hexbuffer-proxy",
@@ -101,7 +116,6 @@ export const portfolioData: ProfileData = {
       displayUrl: "github.com/dev-celestia",
       github: "https://github.com/dev-celestia/hexbuffer-proxy",
       featured: true,
-      previewImage: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=80",
     },
   ],
   posts: [
